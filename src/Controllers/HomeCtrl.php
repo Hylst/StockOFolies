@@ -3,10 +3,10 @@
 
 namespace StockOFolie\Controllers;
 
-class HomeCtrl
+class HomeCtrl extends AbstractController
 {
     public function index()
     {
-        require_once __DIR__ . '/../../views/home/index.php';
+        $this->render('home/index.php');
     }
 }

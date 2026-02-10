@@ -54,7 +54,7 @@
             <?php foreach ($movements as $mvt): ?>
                 <tr>
                     <td>
-                        <?= date('d/m/Y H:i', strtotime($mvt['mvt_date'])) ?>
+                        <?= date('d/m/Y H:i', strtotime($mvt['mvt_datetime'])) ?>
                     </td>
                     <td>
                         <?= htmlspecialchars($mvt['prd_designation']) ?>

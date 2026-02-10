@@ -33,6 +33,7 @@ CREATE TABLE movements(
     mvt_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     mvt_datetime DATETIME NOT NULL,
     mvt_quantity INT NOT NULL,
+    mvt_type ENUM('entree', 'sortie') NOT NULL,
     mvt_product_id INT NOT NULL,
     mvt_user_id INT NOT NULL,
     CONSTRAINT FK_mvt_product FOREIGN KEY(mvt_product_id) REFERENCES products(prd_id),
