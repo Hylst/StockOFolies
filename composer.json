@@ -1,0 +1,13 @@
+{
+    "name": "stockofolie/app",
+    "description": "Application de gestion de stock pédagogique",
+    "type": "project",
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "StockOFolie\\": "src/"
+        }
+    }
+}
