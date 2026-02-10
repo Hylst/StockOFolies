@@ -2,7 +2,7 @@
 <?php require_once __DIR__ . '/../_partials/header.php'; ?>
 
 <div class="login-container">
-    <h2>🔐 Connexion</h2>
+    <h2>Connexion</h2>
 
     <?php if (isset($arrErrors['general'])): ?>
         <div class="error">
@@ -40,7 +40,7 @@
     </form>
 
     <div class="login-info">
-        <p><strong>💡 Compte de test :</strong></p>
+        <p><strong>Compte de test :</strong></p>
         <p>Email : <code>admin@stockofolie.fr</code></p>
         <p>Mot de passe : <code>Password123!</code></p>
     </div>

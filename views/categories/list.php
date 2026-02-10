@@ -4,7 +4,7 @@
 <h2>Liste des catégories</h2>
 
 <div class="actions">
-    <a href="index.php?ctrl=categories&action=create" class="btn">+ Ajouter une catégorie</a>
+    <a href="index.php?ctrl=categories&action=create" class="btn">Ajouter une catégorie</a>
 </div>
 
 <?php if (count($categories) > 0): ?>

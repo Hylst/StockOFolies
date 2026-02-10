@@ -4,7 +4,7 @@
 <div class="home-container">
     <h2>Bienvenue sur Stock'O Folie</h2>
 
-    <p>Application de gestion de stock simple</p>
+    <p>Application de gestion de stock simple et efficace.</p>
 
     <div class="home-cards">
         <div class="card">

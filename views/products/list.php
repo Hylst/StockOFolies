@@ -4,7 +4,7 @@
 <h2>Liste des produits</h2>
 
 <div class="actions">
-    <a href="index.php?ctrl=products&action=create" class="btn">+ Ajouter un produit</a>
+    <a href="index.php?ctrl=products&action=create" class="btn">Ajouter un produit</a>
 </div>
 
 <?php if (count($products) > 0): ?>
