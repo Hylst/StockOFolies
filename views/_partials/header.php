@@ -18,6 +18,7 @@
             <a href="index.php?ctrl=home&action=index">Accueil</a>
             <a href="index.php?ctrl=products&action=list">Produits</a>
             <a href="index.php?ctrl=categories&action=list">Catégories</a>
+            <a href="index.php?ctrl=movements&action=list">Mouvements</a>
 
             <?php if (isset($_SESSION['user'])): ?>
                 <span class="user-info">

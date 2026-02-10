@@ -75,4 +75,35 @@ class MovementsCtrl
         // inclusion de la vue
         require_once __DIR__ . '/../../views/movements/create.php';
     }
+
+    // afficher la liste des mouvements avec filtrage
+    public function list()
+    {
+        // vérif si connecté
+        if (!isset($_SESSION['user'])) {
+            header('Location: index.php?ctrl=users&action=login');
+            exit();
+        }
+
+        $movementModel = new MovementModel();
+        $productModel = new ProductModel();
+
+        // récup tous les produits pour le filtre
+        $products = $productModel->findAll();
+
+        // récup les filtres
+        $dateDebut = $_GET['date_debut'] ?? null;
+        $dateFin = $_GET['date_fin'] ?? null;
+        $productId = isset($_GET['prd_id']) && $_GET['prd_id'] != '' ? (int) $_GET['prd_id'] : null;
+
+        // récup mouvements (filtrés ou tous)
+        if ($dateDebut || $dateFin || $productId) {
+            $movements = $movementModel->findFiltered($dateDebut, $dateFin, $productId);
+        } else {
+            $movements = $movementModel->findAll();
+        }
+
+        // inclusion de la vue
+        require_once __DIR__ . '/../../views/movements/list.php';
+    }
 }
