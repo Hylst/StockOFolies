@@ -3,14 +3,14 @@
  Controller CategoriesCtrl - gère les actions sur les catégories
  list() = affiche toutes les catégories
  create() = formulaire + traitement pour ajouter une catégorie
-*/ 
+*/
 
 namespace StockOFolie\Controllers;
 
 use StockOFolie\Models\CategoryModel;
 use StockOFolie\Entities\Category;
 
-class CategoriesCtrl
+class CategoriesCtrl extends AbstractController
 {
 
     // affiche liste des catégories
@@ -28,7 +28,7 @@ class CategoriesCtrl
         }
 
         // inclusion de la vue
-        require_once __DIR__ . '/../../views/categories/list.php';
+        $this->render('categories/list.php', ['categories' => $categories]);
     }
 
     // formulaire de création + traitement
@@ -61,8 +61,7 @@ class CategoriesCtrl
                 if ($insertId) {
                     $success = true;
                     // redirection vers la liste
-                    header("Location: index.php?ctrl=categories&action=list");
-                    exit();
+                    $this->redirect('categories', 'list');
                 } else {
                     $arrErrors['general'] = "Erreur lors de l'ajout";
                 }
@@ -74,6 +73,9 @@ class CategoriesCtrl
         $arrAllCategories = $categoryModel->findAll();
 
         // inclusion de la vue
-        require_once __DIR__ . '/../../views/categories/create.php';
+        $this->render('categories/create.php', [
+            'arrErrors' => $arrErrors,
+            'arrAllCategories' => $arrAllCategories
+        ]);
     }
 }

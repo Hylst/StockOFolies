@@ -11,20 +11,19 @@ namespace StockOFolie\Controllers;
 use StockOFolie\Models\UserModel;
 use StockOFolie\Entities\User;
 
-class UsersCtrl
+class UsersCtrl extends AbstractController
 {
 
     // afficher le formulaire de connexion
     public function login()
     {
         // si déjà connecté, on redirige vers l'accueil
-        if (isset($_SESSION['user'])) {
-            header('Location: index.php?ctrl=home&action=index');
-            exit();
+        if ($this->checkAuth()) {
+            $this->redirect('home');
         }
 
         // inclusion de la vue
-        require_once __DIR__ . '/../../views/users/login.php';
+        $this->render('users/login.php');
     }
 
     // traiter la soumission du formulaire de connexion
@@ -69,8 +68,7 @@ class UsersCtrl
                         ];
 
                         // redirection vers l'accueil
-                        header('Location: index.php?ctrl=home&action=index');
-                        exit();
+                        $this->redirect('home');
 
                     } else {
                         $arrErrors['general'] = "Email ou mot de passe incorrect";
@@ -83,7 +81,7 @@ class UsersCtrl
         }
 
         // si erreurs, on réaffiche le formulaire avec les erreurs
-        require_once __DIR__ . '/../../views/users/login.php';
+        $this->render('users/login.php', ['arrErrors' => $arrErrors]);
     }
 
     // déconnexion
@@ -93,7 +91,6 @@ class UsersCtrl
         session_destroy();
 
         // redirection vers le formulaire de connexion
-        header('Location: index.php?ctrl=users&action=login');
-        exit();
+        $this->redirect('users', 'login');
     }
 }

@@ -10,7 +10,7 @@ namespace StockOFolie\Controllers;
 use StockOFolie\Models\ProductModel;
 use StockOFolie\Entities\Product;
 
-class ProductsCtrl
+class ProductsCtrl extends AbstractController
 {
 
     // Afficher la liste des produits
@@ -28,7 +28,7 @@ class ProductsCtrl
         }
 
         // Inclusion de la vue
-        require_once __DIR__ . '/../../views/products/list.php';
+        $this->render('products/list.php', ['products' => $products]);
     }
 
     // Formulaire de création + traitement
@@ -71,8 +71,7 @@ class ProductsCtrl
 
                 if ($insertId) {
                     // redirection vers la liste
-                    header("Location: index.php?ctrl=products&action=list");
-                    exit();
+                    $this->redirect('products', 'list');
                 } else {
                     $arrErrors['general'] = "Erreur lors de l'ajout";
                 }
@@ -80,6 +79,6 @@ class ProductsCtrl
         }
 
         // Inclusion de la vue
-        require_once __DIR__ . '/../../views/products/create.php';
+        $this->render('products/create.php', ['arrErrors' => $arrErrors]);
     }
 }

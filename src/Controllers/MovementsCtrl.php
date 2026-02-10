@@ -9,17 +9,13 @@ namespace StockOFolie\Controllers;
 use StockOFolie\Models\MovementModel;
 use StockOFolie\Models\ProductModel;
 
-class MovementsCtrl
+class MovementsCtrl extends AbstractController
 {
 
     // afficher le formulaire de saisie de mouvement
     public function create()
     {
-        // vérif si connecté
-        if (!isset($_SESSION['user'])) {
-            header('Location: index.php?ctrl=users&action=login');
-            exit();
-        }
+        $this->requireAuth();
 
         $arrErrors = [];
         $productModel = new ProductModel();
@@ -67,23 +63,21 @@ class MovementsCtrl
                 $movementModel->add($movementData);
 
                 // redirection vers la liste des mouvements
-                header('Location: index.php?ctrl=movements&action=list');
-                exit();
+                $this->redirect('movements', 'list');
             }
         }
 
         // inclusion de la vue
-        require_once __DIR__ . '/../../views/movements/create.php';
+        $this->render('movements/create.php', [
+            'arrErrors' => $arrErrors,
+            'products' => $products
+        ]);
     }
 
     // afficher la liste des mouvements avec filtrage
     public function list()
     {
-        // vérif si connecté
-        if (!isset($_SESSION['user'])) {
-            header('Location: index.php?ctrl=users&action=login');
-            exit();
-        }
+        $this->requireAuth();
 
         $movementModel = new MovementModel();
         $productModel = new ProductModel();
@@ -104,6 +98,9 @@ class MovementsCtrl
         }
 
         // inclusion de la vue
-        require_once __DIR__ . '/../../views/movements/list.php';
+        $this->render('movements/list.php', [
+            'movements' => $movements,
+            'products' => $products
+        ]);
     }
 }
