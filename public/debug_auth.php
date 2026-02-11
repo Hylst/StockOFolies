@@ -32,9 +32,9 @@ try {
         $verify = password_verify($password, $user['usr_password']);
 
         if ($verify) {
-            echo "   RÉSULTAT : ✅ SUCCÈS - Le mot de passe correspond.\n";
+            echo "   RÉSULTAT : SUCCÈS - Le mot de passe correspond.\n";
         } else {
-            echo "   RÉSULTAT : ❌ ÉCHEC - Le mot de passe ne correspond pas au hash.\n";
+            echo "   RÉSULTAT : ÉCHEC - Le mot de passe ne correspond pas au hash.\n";
             echo "   Hash attendu pour '$password': " . password_hash($password, PASSWORD_DEFAULT) . "\n";
         }
 

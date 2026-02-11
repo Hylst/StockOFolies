@@ -23,14 +23,14 @@ if (class_exists($strCtrlName)) {
 
     // 6. Est-ce que la méthode (action) existe dans ce controller ?
     if (method_exists($objCtrl, $action)) {
-        // Trop bien, on lance l'action !
+        // on lance l'action !
         $objCtrl->$action();
     } else {
         // Oups, méthode pas trouvée dans la classe
-        echo "❌ Erreur : L'action '$action' n'existe pas dans le controller $ctrl";
+        echo "Erreur : L'action '$action' n'existe pas dans le controller $ctrl";
     }
 
 } else {
     // Si l'URL demande un truc qui n'existe pas
-    echo "❌ Erreur : Le controller '$strCtrlName' est introuvable";
+    echo "Erreur : Le controller '$strCtrlName' est introuvable";
 }
